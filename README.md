@@ -33,7 +33,7 @@ docker compose -f docker-compose.prod.yml up --build
 ### 3. Применение миграций (если применимо)
 Если вы запускаете проект впервые и нужно создать таблицы в базе данных, выполните команду внутри контейнера бэкенда:
 ```bash
-docker compose-f docker-compose.prod.yml exec backend python manage.py migrate
+docker compose -f docker-compose.prod.yml exec backend python manage.py migrate
 ```
 
 ---
