@@ -140,7 +140,11 @@ class IngredientViewSet(ReadOnlyModelViewSet):
 class RecipeViewSet(ModelViewSet):
     """Вьюсет для рецептов."""
 
-    queryset = Recipe.objects.all()
+    queryset = (
+        Recipe.objects
+        .select_related('author')
+        .prefetch_related('tags', 'ingredient_list__ingredient')
+    )
     http_method_names = ('get', 'post', 'patch', 'delete')
     filter_backends = (DjangoFilterBackend,)
     filterset_class = RecipeFilter
